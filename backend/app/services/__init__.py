@@ -13,6 +13,7 @@ from app.services.expert import ExpertService
 from app.services.damage import DamageService
 from app.services.publish import PublishService
 from app.services.catalog import CatalogService
+from app.services.review_delegation import ReviewDelegationService
 from app.services.feedback import FeedbackService
 from app.services.grant import GrantService
 from app.services.exhibit import ExhibitService
@@ -35,6 +36,7 @@ SERVICES: dict[str, BaseModuleService] = {
     "damage": DamageService(),
     "publish": PublishService(),
     "catalog": CatalogService(),
+    "review_delegation": ReviewDelegationService(),
     "feedback": FeedbackService(),
     "grant": GrantService(),
     "exhibit": ExhibitService(),

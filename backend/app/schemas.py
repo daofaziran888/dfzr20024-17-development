@@ -29,3 +29,31 @@ class EntryPayload(BaseModel):
 class ActionPayload(BaseModel):
     action: str
     remark: str | None = None
+
+
+class DelegationPayload(BaseModel):
+    """馆员办理委托审核 / 接续委托。"""
+    编目条目: int
+    古籍编号: str
+    鉴定领域: str
+    审核专家: str
+    办理人: str
+    办理人角色: str = "馆员"
+    接续自回执: str | None = None
+    请求标识: str | None = None
+
+
+class OpinionPayload(BaseModel):
+    """专家鉴定办理端按回执提交实际鉴定意见。"""
+    专家: str
+    办理人角色: str = "专家"
+    鉴定意见: str
+    原鉴定依据: str | None = None
+    请求标识: str | None = None
+
+
+class WithdrawalPayload(BaseModel):
+    """馆员撤回委托。"""
+    办理人: str
+    办理人角色: str = "馆员"
+    撤回原因: str | None = None

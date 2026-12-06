@@ -26,6 +26,14 @@ class Store:
                     for name, rows in SEED_ROWS.items()
                 ],
             )
+            # 兼容升级前已存在的库文件：补齐后加模块的空台账。
+            known = {name for (name,) in db.execute("SELECT name FROM modules")}
+            for name, rows in SEED_ROWS.items():
+                if name not in known:
+                    db.execute(
+                        "INSERT INTO modules VALUES (?,?)",
+                        (name, json.dumps(rows, ensure_ascii=False)),
+                    )
 
     def connect(self):
         return sqlite3.connect(self.path, timeout=10)
